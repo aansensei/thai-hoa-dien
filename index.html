@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Điện Thái Hòa | AanSensei</title>
   <meta name="author" content="an nguyen">
-  <meta name="description" content="Điện Thái Hòa 3D với trang trí fantasy, hậu cảnh SVG minh họa có chiều sâu.">
+  <meta name="description" content="Điện Thái Hòa 3D với trang trí fantasy, hậu cảnh minh họa có chiều sâu và ánh sáng thời gian thực.">
   <style>
     /* Giao dien chinh phien ban 21: Dien Thai Hoa 3D va Hau Canh SVG Thi Sai */
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -237,19 +237,36 @@
     h1 { font-family: Georgia, serif; font-size: 19px; font-weight: 400; letter-spacing: 0.09em; color: #efe2bd; }
     .tag { font-size: 10px; color: #d3c6aa; border-color: rgba(211, 198, 170, 0.22); background: rgba(211, 198, 170, 0.06); }
     #cam-bar { width: max-content; max-width: min(800px, 94vw); padding: 8px 10px; bottom: 16px; gap: 5px; }
-    button { color: #e0d9c8; border-color: rgba(224, 217, 200, 0.15); padding: 7px 11px; }
+    button { min-height: 40px; color: #e0d9c8; border-color: rgba(224, 217, 200, 0.15); padding: 8px 12px; }
     button.active, .time-btn.active { background: #c6ab6b; color: #20282c; border-color: #d5bc80; }
     #stats-box { display: none; }
     #render-quality { font: inherit; font-size: 11px; color:#e0d9c8; background:#263238; border:1px solid rgba(224,217,200,.25); border-radius:5px; padding:5px 7px; }
     #parallax-container.theme-day { --sky-top: #587b96; --sky-mid: #a1c4ce; --sky-horizon: #ece4ce; --sky-ground: #bbcbbd; --cloud-color: #fff8e8; --cloud-opacity: 0.75; }
     #canvas-container::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, transparent 45%, rgba(22, 35, 43, 0.13) 100%); }
-    @media (max-width: 700px) { h1 { font-size: 16px; } #top-bar { gap: 8px; } #time-bar { gap: 4px; } #time-bar button { font-size: 10px; padding: 5px 7px; } #cam-bar { width: calc(100% - 24px); bottom: 10px; } }
+    body.ui-hidden #top-bar,
+    body.ui-hidden #cam-bar,
+    body.ui-hidden #stats-box,
+    body.ui-hidden #time-bar,
+    body.ui-hidden #reliability-panel,
+    body.ui-hidden #render-hud {
+      display: none !important;
+      visibility: hidden !important;
+    }
+    @media (max-width: 700px) {
+      h1 { font-size: 16px; }
+      #top-bar { gap: 8px; padding: 8px 10px; }
+      #time-bar { gap: 4px; flex-wrap: wrap; }
+      #time-bar button { font-size: 11px; min-height: 44px; padding: 8px 10px; }
+      #cam-bar { width: calc(100% - 24px); bottom: 10px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      #cam-bar button { font-size: 11px; min-height: 44px; min-width: 44px; padding: 8px 10px; white-space: nowrap; flex: 0 0 auto; }
+      button { min-height: 44px; }
+    }
   </style>
   <script src="assets/three.min.9274bbcec8d96168.js"></script>
   <script src="assets/OrbitControls.02bb4ade710f3e60.js"></script>
 <link rel="preload" as="script" href="assets/three.min.9274bbcec8d96168.js">
 <link rel="preload" as="script" href="assets/OrbitControls.02bb4ade710f3e60.js">
-<link rel="modulepreload" href="assets/app.2cb5c024b3985e3e.js">
+<link rel="modulepreload" href="assets/app.955c476d184f3f02.js">
 </head>
 <body>
 
@@ -686,16 +703,18 @@
     </div>
 
     <div style="display: flex; gap: 8px;">
-      <button onclick="toggleTour()">Chế Độ Phim (30s Tour)</button>
+      <button id="btn-tour" onclick="toggleTour()">Chế Độ Phim (30s Tour)</button>
       <button onclick="capture4K()">Chụp 4K (3840x2160)</button>
       <button onclick="toggleUI()">Ẩn Giao Diện</button>
     </div>
   </div>
 
+  <button id="btn-restore-ui" onclick="toggleUI()" style="display: none; position: fixed; top: 16px; left: 16px; z-index: 9999; padding: 10px 14px; border-radius: 4px; font-size: 12px; background: rgba(38,51,47,0.92); color: #f8f4ec; border: 1px solid #c9a858; cursor: pointer;">Hiện Giao Diện (U)</button>
+
   <!-- 4. GIAO DIEN CHON GOC CAMERA PHIA DUOI -->
   <div id="cam-bar" class="panel">
     <button onclick="setCameraView('close_doors')">Cửa điện</button>
-    <button id="painterly-toggle" onclick="togglePainterly()">Ánh sáng: bật</button>
+    <button id="painterly-toggle" onclick="togglePainterly()">Hậu kỳ: bật</button>
     <button class="active" onclick="setCameraView('concept_front')">Toàn cảnh</button>
     <button onclick="setCameraView('concept_angle')">Góc nghiêng</button>
     <button onclick="setCameraView('close_roof')">Mái điện</button>
@@ -713,7 +732,7 @@
       <button onclick="toggleReliability()" style="padding: 2px 8px; font-size: 10px;">Đóng</button>
     </div>
     <p style="font-style: italic; color: #e74c3c; margin-bottom: 8px; font-weight: bold;">
-      * Tái hiện nghệ thuật 3D kết hợp hậu cảnh SVG thị sai dựa trên tư liệu lịch sử.
+      * Tái hiện nghệ thuật 3D kết hợp hậu cảnh minh họa có chiều sâu dựa trên tư liệu lịch sử.
     </p>
     <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
   <tr><td style="padding: 8px;">Cấu trúc</td><td>Giữ hệ mái, nền và lưới cột theo hồ sơ dự án. Hình dáng và tỷ lệ còn cần đối chiếu ảnh thực.</td></tr>
@@ -724,7 +743,7 @@
     <p><a href="NGUON_ANH.md" target="_blank" rel="noopener" style="color:#e5c684;">Xem nguồn ảnh và giới hạn đối chiếu</a></p>
   </div>
 
-  <script type="module" src="assets/app.2cb5c024b3985e3e.js"></script>
+  <script type="module" src="assets/app.955c476d184f3f02.js"></script>
 <script>if("serviceWorker" in navigator && location.protocol!=="file:") navigator.serviceWorker.register("./sw.js");</script>
 </body>
 </html>

@@ -6,12 +6,22 @@
 import {backdropLayout} from './bg/building_layout.js';
 import {paintImpostor} from './bg/impostor_art.js';
 const cards=[];
-for(const [index,item] of backdropLayout.items.filter(item=>item.scene_position.z < -70).slice(0,8).entries()){
+const buildings = backdropLayout.items.filter(item=>item.scene_position.z < -70).slice(0,8);
+for(const [index,item] of buildings.entries()){
   const color=document.createElement('canvas'),depth=document.createElement('canvas');
   color.width=depth.width=512;color.height=depth.height=256;
-  paintImpostor(color,depth,{width:item.width,height:item.height});
+  const buildingKind = (item.id.includes('gate') || item.id === 'dai_cung_mon') ? 'gate' : ((item.id.includes('vu') || item.id.includes('wing')) ? 'wing' : 'palace');
+  paintImpostor(color,depth,{width:item.width,height:item.height,kind:buildingKind,id:item.id});
   const section=document.createElement('section');section.append(color,depth);document.getElementById('cards').append(section);
-  cards.push({index,color,depth});
+  cards.push({index,id:item.id,kind:buildingKind,color,depth});
+}
+// Them card cay thong co do dung cho 7 instances
+{
+  const color=document.createElement('canvas'),depth=document.createElement('canvas');
+  color.width=depth.width=512;color.height=depth.height=256;
+  paintImpostor(color,depth,{width:18,height:12,kind:'tree',id:'tree_pine'});
+  const section=document.createElement('section');section.append(color,depth);document.getElementById('cards').append(section);
+  cards.push({index:buildings.length,id:'tree_pine',kind:'tree',color,depth});
 }
 document.getElementById('export').onclick=async()=>{
   const sizes=[];
