@@ -1,0 +1,9 @@
+{
+  "origin": "Downloads/thai_hoa_dien_gemini_neon_v25.zip",
+  "bundle": "assets/app.fde312434c0dbb95.js",
+  "mode": "imported_prebuilt_runtime",
+  "source_parity": false,
+  "rebuild_entry": "submit_v26/integrate_neon_dist.py",
+  "backup": "submit_v26/backup_before_wire",
+  "next_step": "Port bundle patches to local modules before using the legacy source build."
+}

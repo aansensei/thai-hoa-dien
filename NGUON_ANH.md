@@ -19,3 +19,10 @@ https://commons.wikimedia.org/w/index.php?curid=88021884
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Hậu cảnh là minh họa. Rồng năm móng trên bờ nóc và tỷ lệ fantasy còn cần đối chiếu chi tiết, không dùng để khẳng định nguyên trạng di tích. Bậc thềm không có tượng rồng. Hệ cửa chia ô và bố trí nội thất vẫn có phần suy dựng. Các tệp thư viện giữ giấy phép gốc tương ứng.
+
+## Texture thủ công / procedural và thư viện bên thứ ba
+
+- `tile_hoang_luu_ly_{diff,nor,rough}` và `stone_thanh_slate_{diff,nor,rough}`: texture vật liệu tạo trong dự án (procedural/stylized) cho ngói hoàng lưu ly và đá Thanh, không tuyên bố là ảnh quét hiện vật.
+- `lien_ba_anh_that`: ảnh cắt từ nguồn Pham hieu 94 (CC BY-SA 3.0) gốc `105x64`, được đệm biên (edge-clamp) sang `108x64` với UV crop `105/108` để tương thích kích thước bội số 4 của WebGL mà không kéo méo hoa văn.
+- Ngai vàng (chân quỳ, lá đề), Bửu Tán (9 họa tiết rồng cách điệu) và quả cầu trên bờ nóc: tạo hình suy dựng mang tính tôn vinh mỹ thuật cung đình Nguyễn, chưa phải bản đo khảo cổ.
+- Thư viện sử dụng: Three.js & OrbitControls (MIT, xem `LICENSE.three.txt`), Basis Universal Transcoder (`lib/vendor/basis/`, Apache License 2.0), ZSTD WASM decoder (BSD-3-Clause).
